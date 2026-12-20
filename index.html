@@ -1,1 +1,283 @@
 
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#090a12">
+<title>GTA 6 Ultimate Guide</title>
+<style>
+:root{--pink:#ff3d9a;--blue:#00e5e5;--bg:#090a12;--panel:#151827;--muted:#a3a9bc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{padding:25px 18px 22px;background:linear-gradient(145deg,#32113c,#101c39 65%,#062d37);border-bottom:2px solid var(--pink)}
+.logo{font-size:12px;letter-spacing:5px;color:var(--blue)}
+h1{font-size:34px;line-height:1;margin:13px 0 8px;font-weight:900}
+h1 span{color:var(--pink)}
+header p{color:#d9dce8;font-size:13px}
+.stats{display:flex;gap:9px;margin-top:20px}
+.stat{background:#ffffff16;border:1px solid #ffffff25;border-radius:12px;padding:10px;flex:1;text-align:center}
+.stat strong{display:block;font-size:22px;color:var(--blue)}
+.stat small{font-size:10px;color:#ddd}
+nav{display:flex;overflow-x:auto;gap:8px;padding:12px;background:#0d101c;position:sticky;top:0;z-index:5}
+nav button,.filter{background:#202438;color:white;border:1px solid #353b54;padding:11px 14px;border-radius:9px;white-space:nowrap}
+nav button.active,.filter.active{background:var(--pink);border-color:var(--pink)}
+main{padding:16px;max-width:850px;margin:auto}
+.section-title{font-size:21px;margin:12px 0;color:var(--blue)}
+.sub{color:var(--muted);font-size:13px;line-height:1.5}
+.search{width:100%;padding:14px;border-radius:10px;border:1px solid #414963;background:#151827;color:white;font-size:16px;margin:12px 0}
+.filters{display:flex;gap:7px;overflow-x:auto;padding:5px 0 13px}
+.card{background:var(--panel);border:1px solid #30364b;border-radius:14px;padding:15px;margin:12px 0}
+.card h3{margin:8px 0;font-size:18px}
+.card p{color:#c3c8d6;font-size:13px;line-height:1.5}
+.tag{display:inline-block;padding:5px 8px;border-radius:6px;background:#252c43;color:var(--blue);font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.tag.open{color:#ffd36b}
+.tag.done{color:#75edaa}
+.card button,.action{background:var(--pink);border:0;color:white;border-radius:8px;padding:11px 13px;font-weight:bold;margin:5px 5px 0 0}
+.card button.secondary,.action.secondary{background:#293149}
+.details{display:none;border-top:1px solid #363d52;margin-top:13px;padding-top:12px}
+.details.show{display:block}
+.details li{margin:10px 0;color:#dce0eb;font-size:13px;line-height:1.5}
+.checkline{display:flex;gap:10px;align-items:center;margin-top:12px;color:#cdd2df;font-size:13px}
+.checkline input{width:19px;height:19px;accent-color:var(--pink)}
+.progress{height:9px;background:#30364b;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--blue))}
+.panel{background:var(--panel);border:1px solid #30364b;padding:15px;border-radius:13px;margin:12px 0}
+.mapitem{padding:13px;border-bottom:1px solid #34394b}
+.mapitem:last-child{border:0}
+.mapitem strong{color:var(--blue)}
+footer{text-align:center;padding:30px;color:#777f96;font-size:11px}
+.hidden{display:none}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">THE LEONIDA DATABASE</div>
+<h1>GTA <span>VI</span><br>ULTIMATE GUIDE</h1>
+<p>MISSIONS SECRÈTES • MYSTÈRES • EASTER EGGS • 100 %</p>
+<div class="stats">
+<div class="stat"><strong id="total">5</strong><small>FICHES</small></div>
+<div class="stat"><strong id="completed">0</strong><small>VALIDÉES</small></div>
+<div class="stat"><strong id="percent">0%</strong><small>PROGRESSION</small></div>
+</div>
+</header>
+
+<nav>
+<button class="active" data-page="home">Accueil</button>
+<button data-page="missions">Missions</button>
+<button data-page="mysteries">Mystères</button>
+<button data-page="map">Carte</button>
+<button data-page="checklist">100 %</button>
+<button data-page="favorites">Favoris</button>
+</nav>
+
+<main>
+<section id="home">
+<h2 class="section-title">Bienvenue dans Leonida</h2>
+<p class="sub">Ton carnet de recherche pour découvrir les secrets de GTA VI. Les découvertes confirmées et les mystères non résolus sont séparés.</p>
+<input class="search" id="searchHome" placeholder="Rechercher une mission, un lieu...">
+<div class="panel">
+<strong>TA PROGRESSION</strong>
+<div class="progress"><div id="homeProgress"></div></div>
+<p class="sub" id="progressText">Tu n'as encore validé aucune fiche.</p>
+</div>
+<h2 class="section-title">À découvrir</h2>
+<div id="featured"></div>
+</section>
+
+<section id="missions" class="hidden">
+<h2 class="section-title">Missions secrètes</h2>
+<p class="sub">Les missions et rencontres cachées découvertes par les joueurs.</p>
+<div id="missionList"></div>
+</section>
+
+<section id="mysteries" class="hidden">
+<h2 class="section-title">Mystères de Leonida</h2>
+<p class="sub">Certains mystères ont une solution connue. D'autres attendent encore une explication.</p>
+<div id="mysteryList"></div>
+</section>
+
+<section id="map" class="hidden">
+<h2 class="section-title">Carte des départs</h2>
+<p class="sub">Repères géographiques des fiches. Ce carnet ne prétend pas afficher des coordonnées GPS ou des points exacts lorsqu'ils ne sont pas vérifiés.</p>
+<div class="panel">
+<strong>REPÈRES CONNUS</strong>
+<div id="mapList"></div>
+</div>
+</section>
+
+<section id="checklist" class="hidden">
+<h2 class="section-title">Progression à 100 %</h2>
+<p class="sub">Coche les découvertes que tu as terminées. Ta progression est sauvegardée sur cet appareil.</p>
+<div class="progress"><div id="checkProgress"></div></div>
+<div id="checkList"></div>
+</section>
+
+<section id="favorites" class="hidden">
+<h2 class="section-title">Mes favoris</h2>
+<div id="favoriteList"></div>
+</section>
+</main>
+
+<footer>GTA VI ULTIMATE GUIDE • GUIDE NON OFFICIEL • FAN PROJECT</footer>
+
+<script>
+const entries=[
+{
+id:"ufo",
+title:"The Truth Is Out There",
+type:"Mission secrète",
+region:"Kelly County",
+place:"Route au nord-ouest du Starlet Motel",
+status:"confirmé",
+description:"Une rencontre mystérieuse liée à un OVNI. Les conditions de déclenchement rapportées sont particulières.",
+steps:[
+"Débloquer le chapitre 2.",
+"Se rendre sur la route au nord-ouest du Starlet Motel.",
+"Revenir de nuit, après 2 heures du matin dans le jeu.",
+"Explorer seul les environs et suivre les indices de la rencontre."
+],
+note:"Les conditions et le déroulement peuvent dépendre de la progression."
+},
+{
+id:"skunk",
+title:"Le Skunk Ape et Kirk",
+type:"Mission secrète",
+region:"Gullet Marsh",
+place:"Affiches à The Rusty Anchor, Skeeter's ou Fleeca Bank",
+status:"confirmé",
+description:"Une série de recherches autour d'une créature mystérieuse. La piste commence par une affiche.",
+steps:[
+"Repérer l'affiche intitulée Have You Seen Skunk Ape???",
+"Lire les informations de l'affiche.",
+"Suivre les indices de Kirk.",
+"Explorer les zones indiquées pendant les périodes nocturnes."
+],
+note:"La quête comporte plusieurs étapes. Les conditions peuvent varier selon le chapitre."
+},
+{
+id:"gliding",
+title:"Le Gliding Man",
+type:"Mystère",
+region:"Mount Kalaga",
+place:"Tours de surveillance de Mount Kalaga National Park",
+status:"non résolu",
+description:"Des journaux de surveillance évoquent une silhouette mystérieuse surnommée le Gliding Man.",
+steps:[
+"Explorer les tours de surveillance du parc.",
+"Lire les journaux disponibles.",
+"Comparer les indices entre les différentes tours.",
+"Le mystère n'a pas de solution confirmée à ce jour."
+],
+note:"Ne pas confondre les théories des joueurs avec une découverte confirmée."
+},
+{
+id:"radio",
+title:"Le message radio mystérieux",
+type:"Mystère",
+region:"Leonida",
+place:"Radio CircoLoco Records",
+status:"non résolu",
+description:"Une voix déformée a été repérée sous le morceau Rhythm of the Night. Elle évoquerait une ville cachée, un phare et des marais.",
+steps:[
+"Écouter la station CircoLoco Records.",
+"Repérer le passage signalé par les joueurs.",
+"Noter les indications entendues.",
+"Pour le moment, aucun lieu final ni aucune mission associée ne sont confirmés."
+],
+note:"Le lien avec d'autres mystères reste une théorie."
+},
+{
+id:"horsemen",
+title:"Le mystère des Quatre Cavaliers",
+type:"Mystère",
+region:"Lake Tallaloko",
+place:"Secteur de la cabine sur la rive ouest du lac",
+status:"confirmé",
+description:"Une énigme liée à des courriels, des symboles et une pièce secrète. La découverte de la salle est rapportée comme résolue.",
+steps:[
+"Repérer les indices liés aux installations Burg Industries.",
+"Consulter les courriels qui donnent les indications de l'énigme.",
+"Comparer les symboles des monuments.",
+"Explorer la zone de la cabine au bord du lac."
+],
+note:"La découverte de la salle est rapportée. Une éventuelle suite de l'énigme reste incertaine."
+}
+];
+
+let completed=JSON.parse(localStorage.getItem("gta6_completed")||"[]");
+let favorites=JSON.parse(localStorage.getItem("gta6_favorites")||"[]");
+
+function save(){
+localStorage.setItem("gta6_completed",JSON.stringify(completed));
+localStorage.setItem("gta6_favorites",JSON.stringify(favorites));
+render();
+}
+function card(e){
+const done=completed.includes(e.id);
+const fav=favorites.includes(e.id);
+return `<article class="card">
+<span class="tag ${e.status==="non résolu"?"open":"done"}">${e.status}</span>
+<span class="tag">${e.type}</span>
+<h3>${e.title}</h3>
+<p><strong>${e.region}</strong> — ${e.place}</p>
+<p>${e.description}</p>
+<button onclick="toggleDetails('${e.id}')">Voir la fiche</button>
+<button class="secondary" onclick="toggleFavorite('${e.id}')">${fav?"★ Favori":"☆ Ajouter aux favoris"}</button>
+<div class="details" id="detail-${e.id}">
+<strong>POINT DE DÉPART</strong>
+<p>${e.place}</p>
+<strong>ÉTAPES ET INDICES</strong>
+<ol>${e.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+<p class="sub">${e.note}</p>
+<label class="checkline"><input type="checkbox" ${done?"checked":""} onchange="toggleDone('${e.id}')"> J'ai terminé cette découverte</label>
+</div>
+</article>`;
+}
+function toggleDetails(id){
+document.getElementById("detail-"+id).classList.toggle("show");
+}
+function toggleFavorite(id){
+favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+save();
+}
+function toggleDone(id){
+completed=completed.includes(id)?completed.filter(x=>x!==id):[...completed,id];
+save();
+}
+function render(){
+const list=entries.map(card).join("");
+document.getElementById("missionList").innerHTML=entries.filter(e=>e.type==="Mission secrète").map(card).join("");
+document.getElementById("mysteryList").innerHTML=entries.filter(e=>e.type==="Mystère").map(card).join("");
+document.getElementById("featured").innerHTML=entries.slice(0,3).map(card).join("");
+document.getElementById("favoriteList").innerHTML=entries.filter(e=>favorites.includes(e.id)).map(card).join("")||'<p class="sub">Aucun favori pour le moment.</p>';
+document.getElementById("checkList").innerHTML=entries.map(e=>`<div class="card"><label class="checkline"><input type="checkbox" ${completed.includes(e.id)?"checked":""} onchange="toggleDone('${e.id}')"><span><strong>${e.title}</strong><br><small>${e.region}</small></span></label></div>`).join("");
+document.getElementById("mapList").innerHTML=entries.map(e=>`<div class="mapitem"><strong>${e.title}</strong><p class="sub">${e.region}<br>${e.place}</p><span class="tag ${e.status==="non résolu"?"open":"done"}">${e.status}</span></div>`).join("");
+const pct=Math.round(completed.length/entries.length*100);
+document.getElementById("total").textContent=entries.length;
+document.getElementById("completed").textContent=completed.length;
+document.getElementById("percent").textContent=pct+"%";
+document.getElementById("homeProgress").style.width=pct+"%";
+document.getElementById("checkProgress").style.width=pct+"%";
+document.getElementById("progressText").textContent=completed.length+" découverte(s) validée(s) sur "+entries.length+".";
+}
+document.querySelectorAll("nav button").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(btn.dataset.page).classList.remove("hidden");
+window.scrollTo(0,0);
+});
+});
+document.getElementById("searchHome").addEventListener("input",e=>{
+const q=e.target.value.toLowerCase();
+document.getElementById("featured").innerHTML=entries.filter(x=>(x.title+" "+x.region+" "+x.place+" "+x.type).toLowerCase().includes(q)).map(card).join("")||'<p class="sub">Aucun résultat.</p>';
+});
+render();
+</script>
+</body>
+</html>
